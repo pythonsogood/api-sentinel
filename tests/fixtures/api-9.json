@@ -1,0 +1,3316 @@
+[
+	{
+		"id": "op-remove",
+		"direction": "operation",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": { "responses": { "200": { "description": "OK" } } }
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": { "/profile": {} }
+		},
+		"expected": "Breaking",
+		"reason": "An old POST loses its target.",
+		"poc_check": true,
+		"property_path": null
+	},
+	{
+		"id": "op-add",
+		"direction": "operation",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": { "/profile": {} }
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": { "responses": { "200": { "description": "OK" } } }
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "Existing calls are unchanged.",
+		"poc_check": true,
+		"property_path": null
+	},
+	{
+		"id": "abs-req-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": { "type": "object", "properties": {} }
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "string" } },
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "An old request can omit email.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "abs-req-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": { "type": "object", "properties": {} }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "Old readers ignore a new field.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "abs-opt-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": { "type": "object", "properties": {} }
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "string" } }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "Old requests omit it.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "abs-opt-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": { "type": "object", "properties": {} }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "Old readers ignore a new field.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "req-abs-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "string" } },
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": { "type": "object", "properties": {} }
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "PotentiallyBreaking",
+		"reason": "Handling of sent email is unknown.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "req-abs-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": { "type": "object", "properties": {} }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "An empty object now loses a guaranteed field.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "opt-abs-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "string" } }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": { "type": "object", "properties": {} }
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "PotentiallyBreaking",
+		"reason": "A caller may still send email.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "opt-abs-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": { "type": "object", "properties": {} }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "PotentiallyBreaking",
+		"reason": "A reader may have used email when present.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "opt-req-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "string" } }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "string" } },
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "{} is no longer accepted.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "opt-req-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "The old reader already accepts email.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "req-opt-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "string" } },
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "string" } }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "All earlier valid requests still contain email.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "req-opt-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "{} is now a possible response.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "widen-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "integer" } },
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "number" } },
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "Every integer is a number.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "widen-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "integer" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "number" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "0.5 violates the old integer guarantee.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "narrow-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "number" } },
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "integer" } },
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "0.5 was valid.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "narrow-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "number" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "integer" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "All integers fit the old number type.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "disjoint-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "string" } },
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "integer" } },
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "A string is rejected.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "disjoint-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "integer" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "An integer cannot be read as a string.",
+		"poc_check": true,
+		"property_path": "/email"
+	},
+	{
+		"id": "enum-grow-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": { "type": "string", "enum": ["a"] }
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": { "type": "string", "enum": ["a", "b"] }
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "a remains valid.",
+		"poc_check": false,
+		"property_path": "/email"
+	},
+	{
+		"id": "enum-grow-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": { "type": "string", "enum": ["a"] }
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": { "type": "string", "enum": ["a", "b"] }
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "b was outside the old set.",
+		"poc_check": false,
+		"property_path": "/email"
+	},
+	{
+		"id": "enum-shrink-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": { "type": "string", "enum": ["a", "b"] }
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": { "type": "string", "enum": ["a"] }
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "b is rejected.",
+		"poc_check": false,
+		"property_path": "/email"
+	},
+	{
+		"id": "enum-shrink-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": { "type": "string", "enum": ["a", "b"] }
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": { "type": "string", "enum": ["a"] }
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "a was already allowed.",
+		"poc_check": false,
+		"property_path": "/email"
+	},
+	{
+		"id": "enum-swap-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": { "type": "string", "enum": ["a"] }
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": { "type": "string", "enum": ["b"] }
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "a is rejected.",
+		"poc_check": false,
+		"property_path": "/email"
+	},
+	{
+		"id": "enum-swap-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": { "type": "string", "enum": ["a"] }
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": { "type": "string", "enum": ["b"] }
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "b is unexpected.",
+		"poc_check": false,
+		"property_path": "/email"
+	},
+	{
+		"id": "enum-add-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "string" } },
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": { "type": "string", "enum": ["a"] }
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "b used to be valid.",
+		"poc_check": false,
+		"property_path": "/email"
+	},
+	{
+		"id": "enum-add-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": { "type": "string", "enum": ["a"] }
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "a is a string.",
+		"poc_check": false,
+		"property_path": "/email"
+	},
+	{
+		"id": "enum-drop-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": { "type": "string", "enum": ["a"] }
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "string" } },
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "a remains valid.",
+		"poc_check": false,
+		"property_path": "/email"
+	},
+	{
+		"id": "enum-drop-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": { "type": "string", "enum": ["a"] }
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "b is newly possible.",
+		"poc_check": false,
+		"property_path": "/email"
+	},
+	{
+		"id": "null-add-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "string" } },
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": { "type": "string", "nullable": true }
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "Old strings remain valid.",
+		"poc_check": false,
+		"property_path": "/email"
+	},
+	{
+		"id": "null-add-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": { "type": "string", "nullable": true }
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "A reader may receive null.",
+		"poc_check": false,
+		"property_path": "/email"
+	},
+	{
+		"id": "null-drop-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": { "type": "string", "nullable": true }
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "string" } },
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "A formerly valid null fails.",
+		"poc_check": false,
+		"property_path": "/email"
+	},
+	{
+		"id": "null-drop-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": { "type": "string", "nullable": true }
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "All strings still fit.",
+		"poc_check": false,
+		"property_path": "/email"
+	},
+	{
+		"id": "nested-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": {
+												"type": "object",
+												"properties": { "email": { "type": "string" } },
+												"required": ["email"]
+											}
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": {
+												"type": "object",
+												"properties": { "email": { "type": "string" } }
+											}
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "The inner field can still be sent.",
+		"poc_check": true,
+		"property_path": "/email/email"
+	},
+	{
+		"id": "nested-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": {
+													"type": "object",
+													"properties": { "email": { "type": "string" } },
+													"required": ["email"]
+												}
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": {
+													"type": "object",
+													"properties": { "email": { "type": "string" } }
+												}
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "A present object can now omit its inner field.",
+		"poc_check": true,
+		"property_path": "/email/email"
+	},
+	{
+		"id": "array-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": {
+												"type": "array",
+												"items": {
+													"type": "object",
+													"properties": { "email": { "type": "string" } },
+													"required": ["email"]
+												}
+											}
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": {
+												"type": "array",
+												"items": {
+													"type": "object",
+													"properties": { "email": { "type": "string" } }
+												}
+											}
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "All formerly valid items remain valid.",
+		"poc_check": false,
+		"property_path": "/email/*/email"
+	},
+	{
+		"id": "array-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": { "email": { "type": "string" } },
+														"required": ["email"]
+													}
+												}
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": { "email": { "type": "string" } }
+													}
+												}
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "One item can now omit email.",
+		"poc_check": false,
+		"property_path": "/email/*/email"
+	},
+	{
+		"id": "param-add",
+		"direction": "parameter",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": { "responses": { "200": { "description": "OK" } } }
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "q",
+								"in": "query",
+								"required": true,
+								"schema": { "type": "string" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "An old call omits q.",
+		"poc_check": false,
+		"property_path": null
+	},
+	{
+		"id": "param-optional",
+		"direction": "parameter",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": { "responses": { "200": { "description": "OK" } } }
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "q",
+								"in": "query",
+								"required": false,
+								"schema": { "type": "string" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "Omitting q stays valid.",
+		"poc_check": false,
+		"property_path": null
+	},
+	{
+		"id": "param-remove",
+		"direction": "parameter",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "q",
+								"in": "query",
+								"required": false,
+								"schema": { "type": "string" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": { "responses": { "200": { "description": "OK" } } }
+				}
+			}
+		},
+		"expected": "PotentiallyBreaking",
+		"reason": "A caller may still supply q.",
+		"poc_check": false,
+		"property_path": null
+	},
+	{
+		"id": "param-require",
+		"direction": "parameter",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "q",
+								"in": "query",
+								"required": false,
+								"schema": { "type": "string" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "q",
+								"in": "query",
+								"required": true,
+								"schema": { "type": "string" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "A call without q fails.",
+		"poc_check": false,
+		"property_path": null
+	},
+	{
+		"id": "param-relax",
+		"direction": "parameter",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "q",
+								"in": "query",
+								"required": true,
+								"schema": { "type": "string" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "q",
+								"in": "query",
+								"required": false,
+								"schema": { "type": "string" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "Supplying q stays valid.",
+		"poc_check": false,
+		"property_path": null
+	},
+	{
+		"id": "param-type",
+		"direction": "parameter",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "q",
+								"in": "query",
+								"required": false,
+								"schema": { "type": "number" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "q",
+								"in": "query",
+								"required": false,
+								"schema": { "type": "integer" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "A fractional value fails.",
+		"poc_check": false,
+		"property_path": null
+	},
+	{
+		"id": "same-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "string" } }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "string" } }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NoChange",
+		"reason": "No semantic delta.",
+		"poc_check": true,
+		"property_path": null
+	},
+	{
+		"id": "same-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NoChange",
+		"reason": "No semantic delta.",
+		"poc_check": true,
+		"property_path": null
+	},
+	{
+		"id": "same-parameter",
+		"direction": "parameter",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "q",
+								"in": "query",
+								"required": false,
+								"schema": { "type": "string" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "q",
+								"in": "query",
+								"required": false,
+								"schema": { "type": "string" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"expected": "NoChange",
+		"reason": "No semantic delta.",
+		"poc_check": false,
+		"property_path": null
+	},
+	{
+		"id": "same-operation",
+		"direction": "operation",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": { "responses": { "200": { "description": "OK" } } }
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": { "responses": { "200": { "description": "OK" } } }
+				}
+			}
+		},
+		"expected": "NoChange",
+		"reason": "No semantic delta.",
+		"poc_check": true,
+		"property_path": null
+	},
+	{
+		"id": "control-order",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"required": ["email"],
+											"properties": { "email": { "type": "string" } },
+											"type": "object"
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NoChange",
+		"reason": "Order and identical definitions cannot change valid values.",
+		"poc_check": true,
+		"property_path": null
+	},
+	{
+		"id": "control-array",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": {
+													"type": "array",
+													"items": { "type": "string" }
+												}
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": {
+													"type": "array",
+													"items": { "type": "string" }
+												}
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NoChange",
+		"reason": "Order and identical definitions cannot change valid values.",
+		"poc_check": false,
+		"property_path": null
+	},
+	{
+		"id": "control-enum",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": { "type": "string", "enum": ["a", "b"] }
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": { "type": "string", "enum": ["b", "a"] }
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NoChange",
+		"reason": "Order and identical definitions cannot change valid values.",
+		"poc_check": false,
+		"property_path": null
+	},
+	{
+		"id": "control-nullable",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": { "type": "string", "nullable": true }
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": { "type": "string", "nullable": true }
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NoChange",
+		"reason": "Order and identical definitions cannot change valid values.",
+		"poc_check": false,
+		"property_path": null
+	},
+	{
+		"id": "unsupported",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": { "type": "string", "minLength": 2 }
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Incomplete",
+		"reason": "Ignoring a mandatory constraint would hide a changed value set.",
+		"poc_check": true,
+		"property_path": null
+	},
+	{
+		"id": "array-narrow-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": {
+												"type": "array",
+												"items": { "type": "number" }
+											}
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": {
+												"type": "array",
+												"items": { "type": "integer" }
+											}
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "[0.5] now fails.",
+		"poc_check": false,
+		"property_path": "/email/*"
+	},
+	{
+		"id": "array-replace-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": {
+												"type": "array",
+												"items": { "type": "string" }
+											}
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": { "email": { "type": "string" } },
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "An array is not a string.",
+		"poc_check": false,
+		"property_path": "/email"
+	},
+	{
+		"id": "array-null-request",
+		"direction": "request",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": {
+												"type": "array",
+												"items": { "type": "string" }
+											}
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"requestBody": {
+							"content": {
+								"application/json": {
+									"schema": {
+										"type": "object",
+										"properties": {
+											"email": {
+												"type": "array",
+												"items": { "type": "string", "nullable": true }
+											}
+										},
+										"required": ["email"]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "Old items remain valid.",
+		"poc_check": false,
+		"property_path": "/email/*"
+	},
+	{
+		"id": "array-narrow-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": {
+													"type": "array",
+													"items": { "type": "number" }
+												}
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": {
+													"type": "array",
+													"items": { "type": "integer" }
+												}
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "Every item is still numeric.",
+		"poc_check": false,
+		"property_path": "/email/*"
+	},
+	{
+		"id": "array-replace-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": {
+													"type": "array",
+													"items": { "type": "string" }
+												}
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": { "email": { "type": "string" } },
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "A string cannot be iterated as the promised array.",
+		"poc_check": false,
+		"property_path": "/email"
+	},
+	{
+		"id": "array-null-response",
+		"direction": "response",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": {
+													"type": "array",
+													"items": { "type": "string" }
+												}
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": {
+							"200": {
+								"description": "OK",
+								"content": {
+									"application/json": {
+										"schema": {
+											"type": "object",
+											"properties": {
+												"email": {
+													"type": "array",
+													"items": { "type": "string", "nullable": true }
+												}
+											},
+											"required": ["email"]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "[null] breaks the old item contract.",
+		"poc_check": false,
+		"property_path": "/email/*"
+	},
+	{
+		"id": "param-wide",
+		"direction": "parameter",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "q",
+								"in": "query",
+								"required": false,
+								"schema": { "type": "integer" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "q",
+								"in": "query",
+								"required": false,
+								"schema": { "type": "number" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"expected": "NonBreaking",
+		"reason": "Integers remain accepted.",
+		"poc_check": false,
+		"property_path": null
+	},
+	{
+		"id": "param-enum",
+		"direction": "parameter",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "q",
+								"in": "query",
+								"required": false,
+								"schema": { "type": "string" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "q",
+								"in": "query",
+								"required": false,
+								"schema": { "type": "string", "enum": ["a"] }
+							}
+						]
+					}
+				}
+			}
+		},
+		"expected": "Breaking",
+		"reason": "q=b is rejected.",
+		"poc_check": false,
+		"property_path": null
+	},
+	{
+		"id": "param-remove-required",
+		"direction": "parameter",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "q",
+								"in": "query",
+								"required": true,
+								"schema": { "type": "string" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": { "responses": { "200": { "description": "OK" } } }
+				}
+			}
+		},
+		"expected": "PotentiallyBreaking",
+		"reason": "Old clients send a now undocumented value.",
+		"poc_check": false,
+		"property_path": null
+	},
+	{
+		"id": "param-header-case",
+		"direction": "parameter",
+		"baseline": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "X-Key",
+								"in": "header",
+								"required": false,
+								"schema": { "type": "string" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"revision": {
+			"openapi": "3.0.3",
+			"info": { "title": "Cases", "version": "1" },
+			"paths": {
+				"/profile": {
+					"post": {
+						"responses": { "200": { "description": "OK" } },
+						"parameters": [
+							{
+								"name": "x-key",
+								"in": "header",
+								"required": false,
+								"schema": { "type": "string" }
+							}
+						]
+					}
+				}
+			}
+		},
+		"expected": "NoChange",
+		"reason": "Header names ignore case.",
+		"poc_check": false,
+		"property_path": null
+	}
+]
