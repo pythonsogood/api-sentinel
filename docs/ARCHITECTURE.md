@@ -30,7 +30,11 @@ The initial release targets:
 - A standalone HTML snapshot with embedded data and assets, intended to open directly without a server or network access.
 - Change exploration and declared dependency graph inspection as Should-level features.
 
-The exact supported feature catalogue, manifest schema, and JSON report contract must be finalized before their dependent implementations are accepted.
+The supported OpenAPI features and compatibility rules are
+defined in [Compatibility rules](COMPATIBILITY_RULES.md).
+
+The consumer manifest and JSON report contracts must be
+finalized before their dependent implementations are accepted.
 
 OpenAPI 3.1+, external or remote references, GraphQL, gRPC, asynchronous contracts, automatic dependency discovery, executed consumer contract tests, hosted accounts, and a database are outside the initial scope. AI classification and automatic contract repair are also outside that scope.
 
