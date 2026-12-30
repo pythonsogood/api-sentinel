@@ -50,10 +50,11 @@ The project is available for read-only review without signing in.
 
 ## 📚 Documentation
 
-| Document                                       | Contents                                                                                 |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Contributing](CONTRIBUTING.md)                | Tool versions, setup, checks, task workflow, and pull requests.                          |
-| [Architecture and scope](docs/ARCHITECTURE.md) | Components, technology direction, boundaries, evidence semantics, and repository layout. |
-| [Planned CLI](docs/CLI.md)                     | Intended commands, output behavior, and exit policy.                                     |
-| [Roadmap](docs/ROADMAP.md)                     | Development milestones, open decisions, and evaluation goals.                            |
-| [Pre-defense report](docs/Report.docx)         | Project rationale, requirements, architecture, prototype, and evaluation plan.           |
+| Document                                           | Contents                                                                                 |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [Contributing](CONTRIBUTING.md)                    | Tool versions, setup, checks, task workflow, and pull requests.                          |
+| [Architecture and scope](docs/ARCHITECTURE.md)     | Components, technology direction, boundaries, evidence semantics, and repository layout. |
+| [Planned CLI](docs/CLI.md)                         | Intended commands, output behavior, and exit policy.                                     |
+| [Roadmap](docs/ROADMAP.md)                         | Development milestones, open decisions, and evaluation goals.                            |
+| [Pre-defense report](docs/Report.docx)             | Project rationale, requirements, architecture, prototype, and evaluation plan.           |
+| [Compatibility rules](docs/COMPATIBILITY_RULES.md) | Supported OpenAPI changes, classification rules and reference cases.                     |
