@@ -1,0 +1,1327 @@
+{
+	"provider": "user-service",
+	"examples": [
+		"billing-service",
+		"mobile-backend",
+		"web-client",
+		"partner-adapter"
+	],
+	"target": ["get", "/users/{id}", "200", "application/json", "/email"],
+	"snapshots": {
+		"baseline": {
+			"get /users/{id}": [
+				["200", "application/json", "/id"],
+				["200", "application/json", "/email"],
+				["200", "application/json", "/address/city"],
+				["200", "application/json", "/items/*/id"],
+				["200", "application/json", "/a~1b/~0label"],
+				["200", "application/json", "/profile"],
+				["200", "application/json", "/profile/email"]
+			],
+			"get /legacy": [["200", "application/json", "/email"]]
+		},
+		"revision": {
+			"get /users/{id}": [
+				["200", "application/json", "/id"],
+				["200", "application/json", "/new"]
+			]
+		}
+	},
+	"cases": [
+		{
+			"id": "missing-version",
+			"kind": "validation",
+			"inputs": {
+				"sample": { "example": "billing-service", "edits": [[["version"]]] }
+			},
+			"expected": { "error": "schema:/:required" },
+			"reason": "A manifest must identify its version."
+		},
+		{
+			"id": "missing-provider",
+			"kind": "validation",
+			"inputs": {
+				"sample": { "example": "billing-service", "edits": [[["provider"]]] }
+			},
+			"expected": { "error": "schema:/:required" },
+			"reason": "A manifest must identify its provider."
+		},
+		{
+			"id": "missing-consumer",
+			"kind": "validation",
+			"inputs": {
+				"sample": { "example": "billing-service", "edits": [[["consumer"]]] }
+			},
+			"expected": { "error": "schema:/:required" },
+			"reason": "A manifest must identify its consumer."
+		},
+		{
+			"id": "missing-method",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "method"]]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies/0:required" },
+			"reason": "method is required when its enclosing selection is present."
+		},
+		{
+			"id": "missing-path",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "path"]]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies/0:required" },
+			"reason": "path is required when its enclosing selection is present."
+		},
+		{
+			"id": "missing-status",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "responses", 0, "status"]]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies/0/responses/0:required" },
+			"reason": "status is required when its enclosing selection is present."
+		},
+		{
+			"id": "missing-media_type",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "responses", 0, "media_type"]]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies/0/responses/0:required" },
+			"reason": "media_type is required when its enclosing selection is present."
+		},
+		{
+			"id": "missing-fields",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "responses", 0, "fields"]]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies/0/responses/0:required" },
+			"reason": "fields is required when its enclosing selection is present."
+		},
+		{
+			"id": "unsupported-version",
+			"kind": "validation",
+			"inputs": {
+				"sample": { "example": "billing-service", "edits": [[["version"], 2]] }
+			},
+			"expected": { "error": "schema:/version:const" },
+			"reason": "Version 2 is outside the v1 contract."
+		},
+		{
+			"id": "boolean-version",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["version"], true]]
+				}
+			},
+			"expected": { "error": "schema:/version:type" },
+			"reason": "A boolean is not an integer version."
+		},
+		{
+			"id": "string-version",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["version"], "1"]]
+				}
+			},
+			"expected": { "error": "schema:/version:type" },
+			"reason": "Quoted digits are a string, not an integer."
+		},
+		{
+			"id": "float-version",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"yaml": "version: 1.0\nprovider: user-service\nconsumer: billing-service\n"
+				}
+			},
+			"expected": { "error": "version-scalar-type" },
+			"reason": "An integral float still uses the wrong YAML scalar type."
+		},
+		{
+			"id": "uppercase-provider",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["provider"], "User-service"]]
+				}
+			},
+			"expected": { "error": "schema:/provider:pattern" },
+			"reason": "Provider IDs are lowercase and not folded."
+		},
+		{
+			"id": "empty-consumer",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["consumer"], ""]]
+				}
+			},
+			"expected": { "error": "schema:/consumer:pattern" },
+			"reason": "An identity cannot be empty."
+		},
+		{
+			"id": "long-consumer",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [
+						[
+							["consumer"],
+							"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+						]
+					]
+				}
+			},
+			"expected": { "error": "schema:/consumer:pattern" },
+			"reason": "An ID cannot exceed 64 characters."
+		},
+		{
+			"id": "identity-trailing-newline",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["consumer"], "billing-service\n"]]
+				}
+			},
+			"expected": { "error": "schema:/consumer:pattern" },
+			"reason": "Even trailing whitespace invalidates the ID."
+		},
+		{
+			"id": "invalid-method",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "method"], "CONNECT"]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies/0/method:enum" },
+			"reason": "CONNECT is not an OpenAPI 3.0 Path Item operation."
+		},
+		{
+			"id": "lowercase-method",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "method"], "get"]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies/0/method:enum" },
+			"reason": "Manifest method spellings are uppercase."
+		},
+		{
+			"id": "path-relative",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "path"], "users/{id}"]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies/0/path:pattern" },
+			"reason": "Path templates start with a slash."
+		},
+		{
+			"id": "path-query",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "path"], "/users/{id}?test=1"]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies/0/path:pattern" },
+			"reason": "The query is not part of the operation identity."
+		},
+		{
+			"id": "path-fragment",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "path"], "/users/{id}#top"]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies/0/path:pattern" },
+			"reason": "Fragments are not part of an operation path."
+		},
+		{
+			"id": "path-unbalanced",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "path"], "/users/{id"]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies/0/path:pattern" },
+			"reason": "A template parameter must end with a closing brace."
+		},
+		{
+			"id": "path-empty-expression",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "path"], "/users/{}"]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies/0/path:pattern" },
+			"reason": "A template parameter requires a name."
+		},
+		{
+			"id": "numeric-status",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "responses", 0, "status"], 200]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies/0/responses/0/status:type" },
+			"reason": "An unquoted YAML status resolves to a numeric scalar."
+		},
+		{
+			"id": "wildcard-status",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "responses", 0, "status"], "2XX"]]
+				}
+			},
+			"expected": {
+				"error": "schema:/dependencies/0/responses/0/status:pattern"
+			},
+			"reason": "A wildcard does not name an explicit response."
+		},
+		{
+			"id": "default-status",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "responses", 0, "status"], "default"]]
+				}
+			},
+			"expected": {
+				"error": "schema:/dependencies/0/responses/0/status:pattern"
+			},
+			"reason": "A default response does not name a specific status."
+		},
+		{
+			"id": "out-of-range-status",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "responses", 0, "status"], "600"]]
+				}
+			},
+			"expected": {
+				"error": "schema:/dependencies/0/responses/0/status:pattern"
+			},
+			"reason": "Only HTTP status classes 1 through 5 are supported."
+		},
+		{
+			"id": "invalid-media",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [
+						[
+							["dependencies", 0, "responses", 0, "media_type"],
+							"application/xml"
+						]
+					]
+				}
+			},
+			"expected": {
+				"error": "schema:/dependencies/0/responses/0/media_type:const"
+			},
+			"reason": "Only the exact application/json media type is supported."
+		},
+		{
+			"id": "field-root",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "responses", 0, "fields"], [""]]]
+				}
+			},
+			"expected": {
+				"error": "schema:/dependencies/0/responses/0/fields/0:pattern"
+			},
+			"reason": "An empty pointer names the whole document, not a field."
+		},
+		{
+			"id": "field-fragment",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [
+						[["dependencies", 0, "responses", 0, "fields"], ["#/email"]]
+					]
+				}
+			},
+			"expected": {
+				"error": "schema:/dependencies/0/responses/0/fields/0:pattern"
+			},
+			"reason": "Fragment notation is not a manifest field location."
+		},
+		{
+			"id": "field-escape",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "responses", 0, "fields"], ["/bad~2"]]]
+				}
+			},
+			"expected": {
+				"error": "schema:/dependencies/0/responses/0/fields/0:pattern"
+			},
+			"reason": "Only ~0 and ~1 are supported escapes."
+		},
+		{
+			"id": "field-dangling-escape",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "responses", 0, "fields"], ["/bad~"]]]
+				}
+			},
+			"expected": {
+				"error": "schema:/dependencies/0/responses/0/fields/0:pattern"
+			},
+			"reason": "A bare tilde is not a complete escape."
+		},
+		{
+			"id": "empty-dependencies",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies"], []]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies:minItems" },
+			"reason": "A supplied dependencies list must be nonempty."
+		},
+		{
+			"id": "empty-responses",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "responses"], []]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies/0/responses:minItems" },
+			"reason": "A supplied responses list must be nonempty."
+		},
+		{
+			"id": "empty-fields",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "responses", 0, "fields"], []]]
+				}
+			},
+			"expected": {
+				"error": "schema:/dependencies/0/responses/0/fields:minItems"
+			},
+			"reason": "A supplied fields list must be nonempty."
+		},
+		{
+			"id": "null-dependencies",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies"], null]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies:type" },
+			"reason": "Explicit null is not provider-only evidence."
+		},
+		{
+			"id": "null-responses",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "responses"], null]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies/0/responses:type" },
+			"reason": "Explicit null is not endpoint-only evidence."
+		},
+		{
+			"id": "null-coverage",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["coverage"], null]]
+				}
+			},
+			"expected": { "error": "schema:/coverage:enum" },
+			"reason": "Explicit null does not use the omission default."
+		},
+		{
+			"id": "unknown-coverage-value",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["coverage"], "full"]]
+				}
+			},
+			"expected": { "error": "schema:/coverage:enum" },
+			"reason": "Coverage must use a defined label."
+		},
+		{
+			"id": "unknown-freshness-value",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["freshness"], "yesterday"]]
+				}
+			},
+			"expected": { "error": "schema:/freshness:enum" },
+			"reason": "Freshness is a label rather than a date."
+		},
+		{
+			"id": "unknown-manifest-key",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["reviewed_at"], "unexpected"]]
+				}
+			},
+			"expected": { "error": "schema:/:additionalProperties" },
+			"reason": "A typo or extra property must not be ignored."
+		},
+		{
+			"id": "unknown-operation-key",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "response"], "unexpected"]]
+				}
+			},
+			"expected": { "error": "schema:/dependencies/0:additionalProperties" },
+			"reason": "A typo or extra property must not be ignored."
+		},
+		{
+			"id": "unknown-selection-key",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [
+						[["dependencies", 0, "responses", 0, "mediaType"], "unexpected"]
+					]
+				}
+			},
+			"expected": {
+				"error": "schema:/dependencies/0/responses/0:additionalProperties"
+			},
+			"reason": "A typo or extra property must not be ignored."
+		},
+		{
+			"id": "duplicate-operation",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [
+						[["dependencies", "-"], { "method": "GET", "path": "/users/{id}" }]
+					]
+				}
+			},
+			"expected": { "error": "duplicate-operation" },
+			"reason": "Different selection contents do not make the same method/path a new operation."
+		},
+		{
+			"id": "duplicate-response",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [
+						[
+							["dependencies", 0, "responses", "-"],
+							{
+								"status": "200",
+								"media_type": "application/json",
+								"fields": ["/id"]
+							}
+						]
+					]
+				}
+			},
+			"expected": { "error": "duplicate-response" },
+			"reason": "Different fields do not make a duplicate status/media pair distinct."
+		},
+		{
+			"id": "duplicate-field",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [
+						[
+							["dependencies", 0, "responses", 0, "fields"],
+							["/email", "/email"]
+						]
+					]
+				}
+			},
+			"expected": {
+				"error": "schema:/dependencies/0/responses/0/fields:uniqueItems"
+			},
+			"reason": "A field must be listed only once per selection."
+		},
+		{
+			"id": "malformed-yaml",
+			"kind": "validation",
+			"inputs": { "sample": { "yaml": "version: [1\n" } },
+			"expected": { "error": "yaml-syntax" },
+			"reason": "An unterminated list is not YAML input."
+		},
+		{
+			"id": "duplicate-yaml-key",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"yaml": "version: 2\nversion: 1\nprovider: user-service\nconsumer: billing-service\n"
+				}
+			},
+			"expected": { "error": "duplicate-yaml-key" },
+			"reason": "A later valid value must not overwrite a duplicate key."
+		},
+		{
+			"id": "duplicate-nested-yaml-key",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"yaml": "version: 1\nprovider: user-service\nconsumer: billing-service\ndependencies:\n- method: POST\n  method: GET\n  path: /users/{id}\n"
+				}
+			},
+			"expected": { "error": "duplicate-yaml-key" },
+			"reason": "Nested duplicate keys are errors too."
+		},
+		{
+			"id": "multiple-documents",
+			"kind": "validation",
+			"inputs": { "sample": { "yaml": "version: 1\n---\nversion: 1\n" } },
+			"expected": { "error": "yaml-syntax" },
+			"reason": "A file supplies one YAML document."
+		},
+		{
+			"id": "alias",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"yaml": "version: 1\nprovider: &id user-service\nconsumer: *id\n"
+				}
+			},
+			"expected": { "error": "yaml-alias" },
+			"reason": "An alias is outside the manifest YAML subset."
+		},
+		{
+			"id": "numeric-key",
+			"kind": "validation",
+			"inputs": { "sample": { "yaml": "1: value\n" } },
+			"expected": { "error": "yaml-key-type" },
+			"reason": "YAML mapping keys must be strings."
+		},
+		{
+			"id": "duplicate-identity",
+			"kind": "validation",
+			"inputs": {
+				"first": { "example": "billing-service" },
+				"second": {
+					"example": "billing-service",
+					"edits": [[["coverage"], "partial"]]
+				}
+			},
+			"expected": { "error": "duplicate-identity" },
+			"reason": "Coverage differences do not alter provider/consumer identity."
+		},
+		{
+			"id": "invalid-wrong-provider",
+			"kind": "validation",
+			"inputs": {
+				"foreign": {
+					"example": "billing-service",
+					"edits": [
+						[["provider"], "payment-service"],
+						[["version"], 2]
+					]
+				}
+			},
+			"expected": { "error": "schema:/version:const" },
+			"reason": "A wrong provider does not exempt a supplied file from validation."
+		},
+		{
+			"id": "same-consumer-two-providers",
+			"kind": "validation",
+			"inputs": {
+				"users": { "example": "billing-service" },
+				"payments": {
+					"example": "billing-service",
+					"edits": [[["provider"], "payment-service"]]
+				}
+			},
+			"expected": { "valid": true },
+			"reason": "Provider identity is part of the composite key."
+		},
+		{
+			"id": "boundary-id-and-root-path",
+			"kind": "validation",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [
+						[
+							["consumer"],
+							"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+						],
+						[["dependencies", 0, "path"], "/"],
+						[["dependencies", 0, "responses", 0, "fields"], ["/"]]
+					]
+				}
+			},
+			"expected": { "valid": true },
+			"reason": "A 64-character ID, root operation path, and empty-name property token are valid."
+		},
+		{
+			"id": "four-prototype-consumers",
+			"kind": "evidence",
+			"inputs": {
+				"billing-service": { "example": "billing-service" },
+				"mobile-backend": { "example": "mobile-backend" },
+				"web-client": { "example": "web-client" },
+				"partner-adapter": { "example": "partner-adapter" }
+			},
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"Confirmed dependency match",
+						"complete",
+						"current",
+						"billing-service",
+						"/dependencies/0/responses/0/fields/0"
+					],
+					"mobile-backend": [
+						"Potential impact",
+						"partial",
+						"current",
+						"mobile-backend",
+						"/dependencies/0"
+					],
+					"web-client": [
+						"No recorded match",
+						"partial",
+						"current",
+						"web-client",
+						null
+					],
+					"partner-adapter": [
+						"Unknown impact",
+						"unknown",
+						"unknown",
+						"partner-adapter",
+						"/provider"
+					]
+				}
+			},
+			"reason": "Required email is lost; specificity and coverage distinguish the four declarations."
+		},
+		{
+			"id": "missing-input",
+			"kind": "evidence",
+			"expected": { "state": "no-input" },
+			"reason": "Omitting consumer data is not evidence of zero impact."
+		},
+		{
+			"id": "empty-directory",
+			"kind": "evidence",
+			"inputs": {},
+			"expected": { "state": "empty-input", "diagnostics": ["empty-input"] },
+			"reason": "An explicitly empty collection is not omitted input."
+		},
+		{
+			"id": "wrong-provider",
+			"kind": "evidence",
+			"inputs": {
+				"foreign": {
+					"example": "billing-service",
+					"edits": [[["provider"], "payment-service"]]
+				}
+			},
+			"expected": {
+				"state": "no-selected-provider",
+				"diagnostics": ["wrong-provider:foreign:payment-service"],
+				"matches": {}
+			},
+			"reason": "Identical coordinates from a different provider cannot bind."
+		},
+		{
+			"id": "mixed-providers",
+			"kind": "evidence",
+			"inputs": {
+				"foreign": {
+					"example": "billing-service",
+					"edits": [[["provider"], "payment-service"]]
+				},
+				"local": { "example": "billing-service" }
+			},
+			"expected": {
+				"state": "selected",
+				"diagnostics": ["wrong-provider:foreign:payment-service"],
+				"matches": {
+					"billing-service": [
+						"Confirmed dependency match",
+						"complete",
+						"current",
+						"local",
+						"/dependencies/0/responses/0/fields/0"
+					]
+				}
+			},
+			"reason": "Only the selected provider supplies evidence for the shared consumer ID."
+		},
+		{
+			"id": "stale-direct",
+			"kind": "evidence",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["freshness"], "stale"]]
+				}
+			},
+			"expected": {
+				"state": "selected",
+				"diagnostics": ["stale:sample"],
+				"matches": {
+					"billing-service": [
+						"Potential impact",
+						"complete",
+						"stale",
+						"sample",
+						"/dependencies/0/responses/0/fields/0"
+					]
+				}
+			},
+			"reason": "An outdated exact declaration cannot confirm a current dependency."
+		},
+		{
+			"id": "stale-no-match",
+			"kind": "evidence",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [
+						[["freshness"], "stale"],
+						[["dependencies", 0, "responses", 0, "fields"], ["/id"]]
+					]
+				}
+			},
+			"expected": {
+				"state": "selected",
+				"diagnostics": ["stale:sample"],
+				"matches": {
+					"billing-service": [
+						"No recorded match",
+						"complete",
+						"stale",
+						"sample",
+						null
+					]
+				}
+			},
+			"reason": "Stale evidence must be flagged even if the declared field is different."
+		},
+		{
+			"id": "unknown-freshness",
+			"kind": "evidence",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["freshness"], "unknown"]]
+				}
+			},
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"Potential impact",
+						"complete",
+						"unknown",
+						"sample",
+						"/dependencies/0/responses/0/fields/0"
+					]
+				}
+			},
+			"reason": "Unknown freshness prevents confirmation of an exact match."
+		},
+		{
+			"id": "missing-freshness",
+			"kind": "evidence",
+			"inputs": {
+				"sample": { "example": "billing-service", "edits": [[["freshness"]]] }
+			},
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"Potential impact",
+						"complete",
+						"unknown",
+						"sample",
+						"/dependencies/0/responses/0/fields/0"
+					]
+				}
+			},
+			"reason": "Omitted freshness is not implicitly current."
+		},
+		{
+			"id": "missing-coverage",
+			"kind": "evidence",
+			"inputs": {
+				"sample": { "example": "billing-service", "edits": [[["coverage"]]] }
+			},
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"Confirmed dependency match",
+						"unknown",
+						"current",
+						"sample",
+						"/dependencies/0/responses/0/fields/0"
+					]
+				}
+			},
+			"reason": "An explicit current dependency survives unknown completeness."
+		},
+		{
+			"id": "unknown-coverage-no-match",
+			"kind": "evidence",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [
+						[["coverage"]],
+						[["dependencies", 0, "responses", 0, "fields"], ["/id"]]
+					]
+				}
+			},
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"No recorded match",
+						"unknown",
+						"current",
+						"sample",
+						null
+					]
+				}
+			},
+			"reason": "Unknown completeness cannot supply a safety verdict."
+		},
+		{
+			"id": "partial-direct",
+			"kind": "evidence",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["coverage"], "partial"]]
+				}
+			},
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"Confirmed dependency match",
+						"partial",
+						"current",
+						"sample",
+						"/dependencies/0/responses/0/fields/0"
+					]
+				}
+			},
+			"reason": "Partial coverage does not weaken a declared current match."
+		},
+		{
+			"id": "complete-no-match",
+			"kind": "evidence",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "responses", 0, "fields"], ["/id"]]]
+				}
+			},
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"No recorded match",
+						"complete",
+						"current",
+						"sample",
+						null
+					]
+				}
+			},
+			"reason": "Claimed completeness does not prove runtime safety."
+		},
+		{
+			"id": "wrong-response-status",
+			"kind": "evidence",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "responses", 0, "status"], "201"]]
+				}
+			},
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"No recorded match",
+						"complete",
+						"current",
+						"sample",
+						null
+					]
+				}
+			},
+			"reason": "A response field with a different status is not a match and does not fall back to endpoint evidence."
+		},
+		{
+			"id": "wrong-operation-method",
+			"kind": "evidence",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "method"], "POST"]]
+				}
+			},
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"No recorded match",
+						"complete",
+						"current",
+						"sample",
+						null
+					]
+				}
+			},
+			"reason": "The same path with a different method is an unrelated operation."
+		},
+		{
+			"id": "renamed-path-template",
+			"kind": "evidence",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "path"], "/users/{userId}"]]
+				}
+			},
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"No recorded match",
+						"complete",
+						"current",
+						"sample",
+						null
+					]
+				}
+			},
+			"reason": "A renamed path parameter changes the exact operation key."
+		},
+		{
+			"id": "nested-field",
+			"kind": "evidence",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [
+						[["dependencies", 0, "responses", 0, "fields"], ["/address/city"]]
+					]
+				}
+			},
+			"target": [
+				"get",
+				"/users/{id}",
+				"200",
+				"application/json",
+				"/address/city"
+			],
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"Confirmed dependency match",
+						"complete",
+						"current",
+						"sample",
+						"/dependencies/0/responses/0/fields/0"
+					]
+				}
+			},
+			"reason": "Nested property locations retain each object step."
+		},
+		{
+			"id": "array-field",
+			"kind": "evidence",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [
+						[["dependencies", 0, "responses", 0, "fields"], ["/items/*/id"]]
+					]
+				}
+			},
+			"target": [
+				"get",
+				"/users/{id}",
+				"200",
+				"application/json",
+				"/items/*/id"
+			],
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"Confirmed dependency match",
+						"complete",
+						"current",
+						"sample",
+						"/dependencies/0/responses/0/fields/0"
+					]
+				}
+			},
+			"reason": "The array item step selects the field on homogeneous items."
+		},
+		{
+			"id": "escaped-field",
+			"kind": "evidence",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [
+						[["dependencies", 0, "responses", 0, "fields"], ["/a~1b/~0label"]]
+					]
+				}
+			},
+			"target": [
+				"get",
+				"/users/{id}",
+				"200",
+				"application/json",
+				"/a~1b/~0label"
+			],
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"Confirmed dependency match",
+						"complete",
+						"current",
+						"sample",
+						"/dependencies/0/responses/0/fields/0"
+					]
+				}
+			},
+			"reason": "Escaped slash and tilde preserve exact property identity."
+		},
+		{
+			"id": "array-number-is-not-item",
+			"kind": "evidence",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [
+						[["dependencies", 0, "responses", 0, "fields"], ["/items/0/id"]]
+					]
+				}
+			},
+			"target": [
+				"get",
+				"/users/{id}",
+				"200",
+				"application/json",
+				"/items/*/id"
+			],
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"No recorded match",
+						"complete",
+						"current",
+						"sample",
+						null
+					]
+				}
+			},
+			"reason": "A numeric object key is not an array item selector."
+		},
+		{
+			"id": "removed-parent",
+			"kind": "evidence",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [
+						[["dependencies", 0, "responses", 0, "fields"], ["/profile/email"]]
+					]
+				}
+			},
+			"target": ["get", "/users/{id}", "200", "application/json", "/profile"],
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"Confirmed dependency match",
+						"complete",
+						"current",
+						"sample",
+						"/dependencies/0/responses/0/fields/0"
+					]
+				}
+			},
+			"reason": "Removing a parent also removes the declared child field."
+		},
+		{
+			"id": "token-boundary",
+			"kind": "evidence",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [
+						[["dependencies", 0, "responses", 0, "fields"], ["/profiled/email"]]
+					]
+				}
+			},
+			"target": ["get", "/users/{id}", "200", "application/json", "/profile"],
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"No recorded match",
+						"complete",
+						"current",
+						"sample",
+						null
+					]
+				}
+			},
+			"reason": "A similar textual prefix is not an ancestor token."
+		},
+		{
+			"id": "removed-operation",
+			"kind": "evidence",
+			"inputs": {
+				"sample": {
+					"example": "billing-service",
+					"edits": [[["dependencies", 0, "path"], "/legacy"]]
+				}
+			},
+			"target": ["get", "/legacy"],
+			"expected": {
+				"state": "selected",
+				"diagnostics": [],
+				"matches": {
+					"billing-service": [
+						"Confirmed dependency match",
+						"complete",
+						"current",
+						"sample",
+						"/dependencies/0"
+					]
+				}
+			},
+			"reason": "A field dependency also declares use of its removed baseline operation."
+		},
+		{
+			"id": "no-baseline-target",
+			"kind": "evidence",
+			"inputs": { "sample": { "example": "billing-service" } },
+			"target": ["get", "/users/{id}", "200", "application/json", "/new"],
+			"expected": { "state": "selected", "diagnostics": [], "matches": {} },
+			"reason": "A revision-only field is not a removed baseline target."
+		},
+		{
+			"id": "unchanged-target",
+			"kind": "evidence",
+			"inputs": { "sample": { "example": "billing-service" } },
+			"target": ["get", "/users/{id}", "200", "application/json", "/id"],
+			"expected": { "state": "selected", "diagnostics": [], "matches": {} },
+			"reason": "A field present in both snapshots is not a removal."
+		}
+	]
+}
