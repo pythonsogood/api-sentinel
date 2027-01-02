@@ -1,0 +1,14 @@
+version: 1
+provider: user-service
+consumer: web-client
+coverage: partial
+freshness: current
+
+dependencies:
+  - method: GET
+    path: /users/{id}
+    responses:
+      - status: "200"
+        media_type: application/json
+        fields:
+          - /id

@@ -1,0 +1,14 @@
+version: 1
+provider: user-service
+consumer: billing-service
+coverage: complete
+freshness: current
+
+dependencies:
+  - method: GET
+    path: /users/{id}
+    responses:
+      - status: "200"
+        media_type: application/json
+        fields:
+          - /email

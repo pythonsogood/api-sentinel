@@ -1,0 +1,9 @@
+version: 1
+provider: user-service
+consumer: mobile-backend
+coverage: partial
+freshness: current
+
+dependencies:
+  - method: GET
+    path: /users/{id}

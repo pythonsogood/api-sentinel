@@ -14,7 +14,7 @@ The following milestones describe planned development. Current implementation st
 ## Decisions to finalize
 
 - [x] [The exact supported OpenAPI feature catalogue and direction-sensitive rule set.](#established-decisions)
-- [ ] The versioned consumer manifest schema, identity rules, coverage, and freshness policy.
+- [x] [Consumer manifest v1, identity rules, coverage and freshness](CONSUMER_MANIFEST.md).
 - [ ] The versioned JSON report schema, stable identifiers, canonical ordering, and compatibility behavior.
 - [ ] The offline asset packaging approach and optional graph implementation.
 - [ ] Configurable input limits, counting conventions, and override syntax.

@@ -1,0 +1,5 @@
+version: 1
+provider: user-service
+consumer: partner-adapter
+coverage: unknown
+freshness: unknown

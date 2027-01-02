@@ -58,3 +58,4 @@ The project is available for read-only review without signing in.
 | [Roadmap](docs/ROADMAP.md)                         | Development milestones, open decisions, and evaluation goals.                            |
 | [Pre-defense report](docs/Report.docx)             | Project rationale, requirements, architecture, prototype, and evaluation plan.           |
 | [Compatibility rules](docs/COMPATIBILITY_RULES.md) | Supported OpenAPI changes, classification rules and reference cases.                     |
+| [Consumer manifest v1](docs/CONSUMER_MANIFEST.md)  | YAML declarations, evidence rules, examples and validation checks.                      |
